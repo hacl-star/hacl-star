@@ -193,7 +193,9 @@ let aead_decrypt_st (w:field_spec) =
    (let plain = Spec.aead_decrypt (as_seq h0 key) (as_seq h0 nonce) (as_seq h0 (input <: lbuffer uint8 input_len)) (as_seq h0 tag) (as_seq h0 (data <: lbuffer uint8 data_len)) in
     match z with
     | 0ul -> Some? plain /\ as_seq h1 (output <: lbuffer uint8 input_len) == Some?.v plain // decryption succeeded
-    | 1ul -> None? plain
+    | 1ul -> None? plain /\
+          as_seq h1 (output <: lbuffer uint8 input_len) ==
+          as_seq h0 (output <: lbuffer uint8 input_len)
     | _ -> false)  // decryption failed
   )
 
